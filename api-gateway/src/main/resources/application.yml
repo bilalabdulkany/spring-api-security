@@ -1,0 +1,30 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: api-gateway
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8081/realms/api-security
+  cloud:
+    gateway:
+      routes:
+        - id: account-service
+          uri: http://localhost:8082
+          predicates:
+            - Path=/accounts/**
+          filters:
+            - RemoveRequestHeader=Cookie
+        - id: payment-service
+          uri: http://localhost:8083
+          predicates:
+            - Path=/payments/**
+          filters:
+            - RemoveRequestHeader=Cookie
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

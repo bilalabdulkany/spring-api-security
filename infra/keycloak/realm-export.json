@@ -1,0 +1,139 @@
+{
+  "realm": "api-security",
+  "enabled": true,
+  "roles": {
+    "realm": [
+      {
+        "name": "transaction-reader"
+      },
+      {
+        "name": "transaction-approver"
+      }
+    ]
+  },
+  "users": [
+    {
+      "username": "bilal",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Bilal",
+      "lastName": "Demo",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "transaction-reader",
+        "transaction-approver"
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "postman-client",
+      "name": "Postman/Public Test Client",
+      "enabled": true,
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": true,
+      "redirectUris": [
+        "*"
+      ],
+      "webOrigins": [
+        "*"
+      ],
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "profile",
+        "roles",
+        "email",
+        "account-audience"
+      ]
+    },
+    {
+      "clientId": "account-service",
+      "name": "Account API Audience",
+      "enabled": true,
+      "bearerOnly": false,
+      "publicClient": false,
+      "secret": "account-secret",
+      "serviceAccountsEnabled": false,
+      "protocol": "openid-connect",
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "profile",
+        "roles",
+        "email"
+      ],
+      "optionalClientScopes": [
+        "account.read",
+        "account.debit"
+      ]
+    },
+    {
+      "clientId": "payment-service",
+      "name": "Payment Service Client Credentials",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "payment-secret",
+      "serviceAccountsEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "standardFlowEnabled": false,
+      "protocol": "openid-connect",
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "profile",
+        "roles",
+        "email",
+        "account-audience"
+      ],
+      "optionalClientScopes": [
+        "account.read",
+        "account.debit"
+      ]
+    }
+  ],
+  "clientScopes": [
+    {
+      "name": "account.read",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "false"
+      },
+      "protocolMappers": []
+    },
+    {
+      "name": "account.debit",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "false"
+      },
+      "protocolMappers": []
+    },
+    {
+      "name": "account-audience",
+      "protocol": "openid-connect",
+      "protocolMappers": [
+        {
+          "name": "account-service-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "account-service",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    }
+  ]
+}
